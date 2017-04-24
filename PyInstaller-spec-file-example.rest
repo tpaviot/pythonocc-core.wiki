@@ -1,6 +1,8 @@
 PyInstaller example
 ===================
 
+This is an example from pythonocc google group (thanks Luke).
+
 ```python
 
 # -*- mode: python -*-
