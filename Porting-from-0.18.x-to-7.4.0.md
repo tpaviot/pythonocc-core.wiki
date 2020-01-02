@@ -21,7 +21,7 @@ anEdge1OnSurf1 = BRepBuilderAPI_MakeEdge(Geom2d_Curve(anArc1), Geom_Surface(aCyl
 
 * **new package structure**: move all ```from OCC.xxx``` imports to ```from OCC.Core.xxx```, for instance:
 ```
-# Old code (pythonocc 0.18.x)
+# Old Code (pythonocc 0.18.x)
 from OCC.gp import gp_Pnt, gp_OX, gp_Vec, gp_Trsf
 
 # New Code (pythonocc 7.4.0)
@@ -31,12 +31,12 @@ from OCC.Core.gp import gp_Pnt, gp_OX, gp_Vec, gp_Trsf
 * **smart inheritance***: no need to DownCast anything anymore. Base classes are automatically identified by the wrapper. This result in the following change, for example:
 
 ```
-# Old Code
-geom_plane = Geom_Plane(some_gp_pln)    # type: Geom_Plane
+# Old Code (pythonocc 0.18.x)
+geom_plane = Geom_Plane(some_gp_pln)
 h_surface = Handle_Geom_Surface(geom_plane)
 e1 = BRepBuilderAPI_MakeEdge(seg1.Value(), h_surface)
 
-# New Code
-geom_plane = Geom_Plane(some_gp_pln)    # type: Geom_Plane
+# New Code (pythonocc 7.4.0)
+geom_plane = Geom_Plane(some_gp_pln)
 e1 = BRepBuilderAPI_MakeEdge(seg1.Value(), geom_plane)
 ```
