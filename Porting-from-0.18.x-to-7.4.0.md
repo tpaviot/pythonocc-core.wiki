@@ -10,7 +10,7 @@ From releases 0.18.x to 7.4.0, pythonocc moved up from open cascade technology (
 
 * **transparent handles**: under pythonocc 0.18.x and before, OCCT smart pointers were wrapped using ```GetObjet()``` and ```GetHandle()``` methods and you had to care about using Handles or the base class. With pythonocc 7.4 and above, this difference is not visible anymore thanks to "transparent handles". You don't have to worry about those handles, everything is performed by the wrapper. To port your old code, just remove all the calls to ```GetHandle``` and ```GetObject```. For example, the commit related to the occ classical example port is available here: https://github.com/tpaviot/pythonocc-demos/commit/e59acdce5720d84ce76134789b48c268e36446d6#diff-68b70730ce65eb74e098809766ab3d0d
 
-```
+```python
 # Build edges and wires for threading
 # Old code (pythonocc 0.18.x)
 anEdge1OnSurf1 = BRepBuilderAPI_MakeEdge(Handle_Geom2d_Curve(anArc1), Handle_Geom_Surface(aCyl1))
@@ -20,7 +20,7 @@ anEdge1OnSurf1 = BRepBuilderAPI_MakeEdge(Geom2d_Curve(anArc1), Geom_Surface(aCyl
 ```
 
 * **new package structure**: move all ```from OCC.xxx``` imports to ```from OCC.Core.xxx```, for instance:
-```
+```python
 # Old Code (pythonocc 0.18.x)
 from OCC.gp import gp_Pnt, gp_OX, gp_Vec, gp_Trsf
 
@@ -30,7 +30,7 @@ from OCC.Core.gp import gp_Pnt, gp_OX, gp_Vec, gp_Trsf
 
 * **smart inheritance***: no need to DownCast anything anymore. Base classes are automatically identified by the wrapper. This result in the following change, for example:
 
-```
+```python
 # Old Code (pythonocc 0.18.x)
 geom_plane = Geom_Plane(some_gp_pln)
 h_surface = Handle_Geom_Surface(geom_plane)
